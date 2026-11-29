@@ -1,6 +1,6 @@
 # Cobertura de testes
 
-As novas execuções por branch, em 27/11/2026, estão nos arquivos erificacao-*.json e na [revisão de PO/QA](revisao-po-qa.md). Os registros abaixo preservam suas datas originais.
+As novas execuções por branch, em 27/11/2026, estão nos arquivos verificacao-*.json e na [revisão de PO/QA](revisao-po-qa.md). Os registros abaixo preservam suas datas originais.
 
 Este documento reúne os registros de cobertura de testes por release do Industria Plus. Cada
 release deve possuir uma seção própria, seguindo o mesmo modelo, para preservar o histórico das

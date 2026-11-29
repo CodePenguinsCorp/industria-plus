@@ -271,10 +271,9 @@ As datas do domínio usam `America/Sao_Paulo`. Fora dos containers, inicie a JVM
 agendamentos no mesmo calendário local. Os containers já recebem esse fuso. Registros anteriores
 não são reescritos automaticamente; confirme o fuso da instalação de origem ao importar históricos.
 
-Suba somente o banco:
+Use o `.env` já configurado na instalação e suba somente o banco:
 
 ```powershell
-Copy-Item .env.example .env
 .\run-local.ps1 -DatabaseOnly
 ```
 
@@ -287,6 +286,15 @@ Get-Content .\.env | ForEach-Object {
     Set-Item -Path "Env:$name" -Value $value
   }
 }
+
+# O proxy do frontend aponta para a porta 8082 na execução manual.
+$env:APP_PORT = '8082'
+$env:DB_HOST = '127.0.0.1'
+$env:DB_PORT = $env:MYSQL_PORT
+$env:DB_NAME = $env:MYSQL_DATABASE
+$env:DB_USER = $env:MYSQL_USER
+$env:DB_PASSWORD = $env:MYSQL_PASSWORD
+$env:JAVA_TOOL_OPTIONS = '-Duser.timezone=America/Sao_Paulo'
 
 Set-Location backend
 mvn spring-boot:run
@@ -405,8 +413,9 @@ Exclusão de usuário e redefinição da senha invalidam sessões antigas. Ao al
 a sessão atual é renovada e as demais deixam de ser aceitas.
 
 A API usa o contexto `/api` e expõe `/sectors`, `/equipments`, `/technicians` (consulta, gestor
-vinculado e exclusão), `/users` e `/maintenance-requests`. O contrato completo está no
-[premissa inicial e critérios de aceite da N1](docs/produto/premissa-inicial%20N1.md).
+vinculado e exclusão), `/users` e `/maintenance-requests`. Os endpoints atuais estão em
+[ATUALIZACAO.md](ATUALIZACAO.md) e nos [contratos de confiabilidade e preventivas](docs/produto/evolucao-n3.md).
+A [premissa inicial](docs/produto/premissa-inicial%20N1.md) preserva os requisitos da primeira entrega.
 
 ## Documentação
 
