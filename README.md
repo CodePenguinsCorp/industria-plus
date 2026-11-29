@@ -4,6 +4,23 @@ Helpdesk para organizar a manutenção preventiva e corretiva de equipamentos in
 usa Angular no frontend, Spring Boot no backend e MySQL, com execução local e implantação
 conteinerizadas por Docker Compose.
 
+## Versão final e instalação
+
+A branch `main` é a referência da entrega final. Ela reúne login e permissões, histórico de
+serviços e peças, MTBF com horas reais, preventivas automáticas e correções de concorrência e
+revogação de sessões. A validação da entrega está registrada em
+[validação final](docs/qualidade/validacao-entrega-final.md).
+
+Para obter a versão publicada:
+
+```shell
+git clone --branch main https://github.com/CodePenguinsCorp/industria-plus.git
+cd industria-plus
+```
+
+Em uma cópia existente, selecione `main` e execute `git pull --ff-only` antes de reconstruir as
+imagens. Trocar a branch sozinha não atualiza containers que já estão rodando.
+
 ## Login, perfis e histórico
 
 Esta versão adiciona autenticação por sessão, perfis Administrador/Gestor/Técnico, detalhes do equipamento e registro de serviços/peças. Técnicos são usuários com o perfil Técnico, vinculados a um gestor, e todo acesso cadastrado pelo administrador recebe uma senha provisória que deve ser trocada no primeiro login. Consulte [ATUALIZACAO.md](ATUALIZACAO.md) antes de atualizar uma instalação existente e para configurar o primeiro administrador.
@@ -57,19 +74,53 @@ Maven 3.9+, Node.js 22 e npm 10.
 
 ## Execução local com Docker
 
-Na raiz do repositório, crie o arquivo de configuração local e suba a stack:
+Com Docker Desktop aberto, crie o arquivo de configuração na raiz do repositório.
+
+Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
-# Preencha INITIAL_ADMIN_PASSWORD no .env antes da primeira execução.
-.\run-local.ps1 -Build
 ```
 
-O primeiro build pode demorar enquanto Maven, npm e Docker baixam as dependências. Nos próximos
-boots, quando não houver alteração de código ou dependências, basta executar:
+Linux/macOS:
 
-```powershell
-.\run-local.ps1
+```shell
+cp .env.example .env
+```
+
+Edite `.env` antes de iniciar e configure:
+
+- `INITIAL_ADMIN_EMAIL`: e-mail do primeiro administrador; o modelo usa `admin@industria.local`.
+- `INITIAL_ADMIN_PASSWORD`: senha exclusiva de pelo menos 12 caracteres e no máximo 72 bytes.
+- `MYSQL_PASSWORD` e `MYSQL_ROOT_PASSWORD`: senhas do banco local.
+
+Não existe senha administrativa padrão no repositório. As credenciais e os dados de outra
+instalação não acompanham o clone. O primeiro administrador é criado quando ainda não existe
+perfil Administrador, inclusive em uma base com técnicos migrados. Depois disso, modificar as
+variáveis iniciais não redefine a conta existente.
+
+Construa as imagens e inicie os serviços; este comando funciona nos três sistemas:
+
+```shell
+docker compose up --build -d
+docker compose ps
+```
+
+Abra `http://localhost:4202` e entre com o e-mail e a senha definidos em `.env`. O build pode demorar
+enquanto Maven, npm e Docker baixam dependências. Para acompanhar a inicialização e diagnosticar
+falhas:
+
+```shell
+docker compose logs --tail=100 backend mysql
+```
+
+No Windows, `./run-local.ps1 -Build` executa a mesma rotina com os atalhos descritos abaixo.
+Em uma atualização do código, reconstrua as imagens:
+
+```shell
+git switch main
+git pull --ff-only
+docker compose up --build -d
 ```
 
 Endereços padrão:
@@ -81,6 +132,9 @@ Endereços padrão:
 - MySQL: `127.0.0.1:3308`
 
 Os valores podem ser alterados no `.env`. Esse arquivo é local e não deve ser commitado.
+Se uma porta estiver ocupada, ajuste `FRONTEND_PORT`, `BACKEND_PORT` ou `MYSQL_PORT`. Os dados
+persistem no volume MySQL; atualizar o código não exige apagá-lo. Instalações existentes devem
+seguir também [ATUALIZACAO.md](ATUALIZACAO.md).
 
 ### Controle dos serviços
 
@@ -328,7 +382,7 @@ execute `docker login ghcr.io` no servidor usando um token com permissão `read:
 É recomendável configurar o environment `production` para exigir aprovação manual antes de cada
 deploy.
 
-## Fluxo principal do N1
+## Fluxo principal
 
 1. Cadastre um setor em `/setores`.
 2. Cadastre um equipamento vinculado ao setor em `/equipamentos`.
@@ -336,6 +390,19 @@ deploy.
    vinculado). A equipe fica visível em `/tecnicos` para administradores e gestores.
 4. Abra, priorize e atribua chamados em `/chamados`.
 5. Inicie ou encerre o atendimento pela fila de chamados.
+6. Registre serviços e peças antes de encerrar o chamado; consulte o histórico por equipamento.
+7. Nos detalhes de equipamento, informe período e horas reais de operação para calcular MTBF.
+8. Configure o plano preventivo, periodicidade em dias, próxima data e estado ativo/pausado.
+
+MTBF usa `horas reais / chamados corretivos abertos no período`; preventivas não entram na conta.
+Sem medição ou sem falhas, a interface mostra estados próprios. Há uma medição atual e um plano
+por equipamento. O agendador verifica a cada minuto enquanto o backend está ligado e também ao
+salvar plano vencido; uma ocorrência não é duplicada. Atrasos de vários períodos geram uma
+ocorrência pendente e avançam a cadência até uma data futura.
+
+Técnicos atendem chamados atribuídos; gestor/administrador configura medições e planos.
+Exclusão de usuário e redefinição da senha invalidam sessões antigas. Ao alterar a própria senha,
+a sessão atual é renovada e as demais deixam de ser aceitas.
 
 A API usa o contexto `/api` e expõe `/sectors`, `/equipments`, `/technicians` (consulta, gestor
 vinculado e exclusão), `/users` e `/maintenance-requests`. O contrato completo está no
@@ -343,6 +410,9 @@ vinculado e exclusão), `/users` e `/maintenance-requests`. O contrato completo 
 
 ## Documentação
 
+- [Validação da entrega final e limitações](docs/qualidade/validacao-entrega-final.md)
+- [Guia de revisão e testes de PO/QA](docs/qualidade/revisao-po-qa.md)
+- [Como atualizar uma instalação e configurar o primeiro acesso](ATUALIZACAO.md)
 - [Confiabilidade e preventivas automáticas](docs/produto/evolucao-n3.md)
 - [Parecer do projeto e comparativo com o pacote recebido](docs/qualidade/parecer-do-projeto.md)
 - [Relatório da Etapa 3 e pendências de homologação](docs/qualidade/relatorio-etapa-3.md)

@@ -1,5 +1,9 @@
 # Parecer do Indústria Plus
 
+> Histórico da análise de 27/11. Em 28/11, código, documentação e correção de sessões foram
+> reunidos para a entrega final. Para o estado atual, consulte a
+> [validação final](validacao-entrega-final.md) e o [guia de PO/QA](revisao-po-qa.md).
+
 Atualizado em 27/11/2026. Comparação entre o planejamento da equipe, o ZIP recebido e a implementação local atual. O comparativo inicial usa as verificações de 24/11. Em 27/11 as suítes foram executadas novamente por conjunto de alterações; resultados atuais e ordem dos PRs estão na [revisão de PO/QA](revisao-po-qa.md). Os nomes da demonstração foram atualizados sem mudar a lógica.
 
 O produto possui as três evoluções funcionais previstas além da primeira entrega: histórico de peças, MTBF e preventivas automáticas. O histórico já estava no ZIP; MTBF e preventivas foram implementados nesta retomada. Também foram corrigidos defeitos de cadastro, bootstrap administrativo e concorrência. A implementação está disponível localmente, mas a homologação da equipe, a integração no GitHub e a preparação operacional para produção continuam pendentes.

@@ -1,4 +1,4 @@
-# Evolução N3 — confiabilidade e preventivas
+# Confiabilidade e preventivas
 
 Regras confirmadas pelo usuário em 24/11/2026; implementação organizada nos PRs de confiabilidade e preventivas; ver [revisão de PO/QA](../qualidade/revisao-po-qa.md).
 O aceite formal da equipe e do PO continua necessário.

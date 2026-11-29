@@ -1,6 +1,9 @@
 # Revisão de produto e qualidade do Indústria Plus
 
-Organização de 27/11/2026 para revisão posterior por PO e QA. As verificações técnicas não substituem o aceite da equipe. Nenhum PR deve ser tratado como aprovado ou integrado apenas por ter sido publicado.
+Atualização de 28/11/2026. Os PRs funcionais e a correção de sessões foram integrados à `develop`.
+O PR 5 foi fechado sem merge; seus arquivos foram reunidos com o código na entrega final.
+Consulte a [validação final](validacao-entrega-final.md) para o estado de integração e as novas
+execuções. As verificações técnicas não substituem o aceite funcional de PO/QA.
 
 ## Ordem e dependências
 
@@ -12,9 +15,14 @@ Organização de 27/11/2026 para revisão posterior por PO e QA. As verificaçõ
 | 4 | Planos e geração de preventivas | `feature/planos-preventivos` | `feature/confiabilidade-mtbf` | [Preventivas](revisao-preventivas.md) |
 | 5 | Planejamento, evidências, parecer e aceite | `docs/revisao-e-entrega` | `feature/planos-preventivos` | Este documento e [parecer](parecer-do-projeto.md) |
 
-Os PRs são encadeados para que cada diff mostre somente seu tema. `develop` foi criada no mesmo commit da `main` já existente, conforme o fluxo documentado do projeto. Nenhuma integração foi realizada.
+Essa foi a organização original dos PRs, abertos em 27/11 para mostrar um tema por diff. A tabela
+preserva as bases iniciais. O estado atual está ao final deste documento; os PRs funcionais já
+foram integrados. `develop` foi criada no mesmo commit da `main` da época.
 
-Para integrar, aprovar na ordem. Preservar a ancestralidade das branches enquanto houver PRs descendentes; usar merge commit e, depois de incorporar o anterior em `develop`, alterar a base do próximo para `develop`. Squash/rebase do pai exige rebase coordenado dos descendentes para não reapresentar commits. A publicação não realiza essa integração automaticamente.
+Em futuras alterações encadeadas, preservar a ancestralidade enquanto houver PRs descendentes e
+atualizar as bases à medida que os anteriores forem incorporados. O PR 6 reuniu o código na
+`develop` e acrescentou revogação de sessões. A consolidação final preserva também a documentação
+que estava separada.
 
 ## Aderência ao planejamento
 
@@ -55,7 +63,8 @@ Modelo para registrar cada execução:
 - Faltam roteiro manual completo de todos os perfis, cobertura adicional da interface e medição atual de cobertura de requisitos/aceite.
 - ESLint/angular-eslint e Spotless ou Checkstyle continuam como débitos. A formatação aprovada é Prettier, não um atestado desses linters.
 - Backup/restauração, HTTPS real e falha artificial de infraestrutura permanecem sem homologação.
-- PRs aguardam revisão; o código não foi integrado nem enviado como atividade no Teams.
+- Os PRs 1–4 e 6 têm merge registrado. O aceite funcional completo e o envio da atividade no Teams
+  são decisões da equipe; a atualização do repositório não registra automaticamente esses aceites.
 
 ## Preservação do trabalho
 
@@ -63,11 +72,17 @@ O histórico anterior foi mantido em branch local de backup. Os commits novos re
 
 A V5 mantém o conteúdo já validado, inclusive as estruturas compartilhadas entre MTBF e preventivas. Nenhuma migração aplicada foi reescrita na sequência. O pacote recebido foi importado como snapshot identificado, não apresentado como autoria nova da equipe.
 
-## Estado da publicação em 27 de novembro
+## Estado dos pull requests
 
-Os cinco PRs estão publicados, abertos e disponíveis para revisão. As bases foram verificadas e os diffs preservam a separação por tema. Nenhuma aprovação ou integração foi realizada.
+Estado consultado em 28/11/2026: PRs 1–4 e 6 com merge registrado; PR 5 fechado sem merge. O
+conteúdo documental do PR 5 foi incorporado à consolidação final, preservando a correção de sessões
+da `develop`. A publicação da entrega na `main` é autorizada pelo usuário e verificada no registro
+de validação final.
 
-Cada descrição contém escopo, evidências, riscos, dependências e checklist de PO/QA. O CI foi iniciado em todos os PRs; os links dos checks mostram a execução correspondente à revisão atual. As suítes locais continuam registradas por commit nos arquivos de verificação.
+Cada descrição conserva escopo, evidências, riscos, dependências e checklist de PO/QA. Os checks
+abaixo pertencem às revisões dos PRs; o [CI da main](https://github.com/CodePenguinsCorp/industria-plus/actions?query=branch%3Amain)
+é a referência da versão publicada. As evidências locais antigas continuam identificadas por data
+e commit.
 
 | Tema | Pull request | Verificações remotas |
 | --- | --- | --- |
@@ -76,3 +91,4 @@ Cada descrição contém escopo, evidências, riscos, dependências e checklist 
 | MTBF | [PR 3](https://github.com/CodePenguinsCorp/industria-plus/pull/3) | [CI](https://github.com/CodePenguinsCorp/industria-plus/pull/3/checks) |
 | Preventivas | [PR 4](https://github.com/CodePenguinsCorp/industria-plus/pull/4) | [CI](https://github.com/CodePenguinsCorp/industria-plus/pull/4/checks) |
 | Documentação | [PR 5](https://github.com/CodePenguinsCorp/industria-plus/pull/5) | [CI](https://github.com/CodePenguinsCorp/industria-plus/pull/5/checks) |
+| Revogação de sessões | [PR 6](https://github.com/CodePenguinsCorp/industria-plus/pull/6) | [CI](https://github.com/CodePenguinsCorp/industria-plus/pull/6/checks) |

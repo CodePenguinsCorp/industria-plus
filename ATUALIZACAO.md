@@ -1,5 +1,16 @@
 # Atualização: login, perfis e histórico
 
+## Versão final
+
+Use a branch `main` e reconstrua as imagens com `docker compose up --build -d` após atualizar o
+código. A entrega reúne as migrations V3/V4 de acesso e histórico, V5 de confiabilidade/preventivas
+e a correção de revogação de sessões. Os resultados atuais estão na
+[validação da entrega](docs/qualidade/validacao-entrega-final.md).
+
+Sessões antigas são recusadas após exclusão do usuário, redefinição da senha ou mudança da
+credencial. A troca da própria senha renova a sessão atual e invalida as demais. O agendamento e
+MTBF descritos a seguir estão implementados na versão final.
+
 ## Confiabilidade e preventivas — 24/11/2026
 
 A retomada acrescentou MTBF com horas reais e período informado pelo gestor, plano preventivo por
@@ -103,6 +114,11 @@ As permissões são validadas no backend; ocultar botões na tela é apenas uma 
 - `GET /api/maintenance-requests/{id}`: dados do chamado.
 - `GET /api/maintenance-requests/{id}/history`: histórico do atendimento.
 - `POST /api/maintenance-requests/{id}/interventions`: serviço realizado e peças.
+- `GET/PUT /api/equipments/{id}/reliability`: consultar ou atualizar período e horas reais do MTBF.
+- `GET/PUT /api/equipments/{id}/preventive-plan`: consultar ou configurar a preventiva periódica.
+
+As duas configurações de equipamento são exclusivas de gestor/administrador; técnico consulta.
+O endpoint de plano retorna `204` quando não há plano cadastrado.
 
 Requisições de escrita precisam do cookie de sessão e do cabeçalho `X-XSRF-TOKEN`. O Angular usa o cookie `XSRF-TOKEN` automaticamente. No Postman, obtenha primeiro `/auth/csrf`, mantenha os cookies e copie o token para esse cabeçalho; renove-o após o login.
 
@@ -117,8 +133,15 @@ Exemplo de intervenção:
 
 ## Validação e limites
 
-Testes automatizados: o backend tem testes unitários (JUnit 5 + Mockito) das regras de negócio isoladas — limite de urgência Alta (RN-001), transições de status, repetição de atribuição (RN-004), ordenação da fila (RN-005), cadastro de usuários e vínculo técnico-gestor, senha provisória e troca obrigatória, permissões por perfil, histórico/peças e bloqueio do primeiro acesso — além dos testes de integração com MockMvc e H2 (login/sessão, CSRF, papéis, primeiro acesso, redefinição de senha, gestor vinculado e migração V4). O frontend tem 33 testes (Vitest). A migração V4 também foi conferida em MySQL 8 com dados de exemplo.
+As suítes abrangem cadastros, RN-001, transições, permissões, senha provisória, histórico/peças,
+MTBF, preventivas, migração e revogação de sessões. Contagens, ambiente, revisão testada e limites
+da verificação estão na [validação final](docs/qualidade/validacao-entrega-final.md). Os registros
+de 33 testes frontend e das primeiras verificações V4 pertencem ao pacote recebido, não à versão
+final.
 
-Não foram adicionados recuperação de senha por e-mail (o administrador define uma senha provisória), edição/desativação de usuários, agendamento automático ou cálculo de MTBF. A sessão expira após 30 minutos de inatividade e é perdida ao reiniciar o backend; basta entrar novamente.
+Permanecem fora do escopo: recuperação de senha por e-mail (o administrador define uma senha
+provisória), edição/desativação geral de usuários, telemetria, múltiplos planos e histórico de
+medições de MTBF. A sessão expira após 30 minutos de inatividade e é perdida ao reiniciar o backend;
+basta entrar novamente.
 
 Em produção, use HTTPS e `SESSION_COOKIE_SECURE=true`. A validação local pode usar HTTP com `false`.
