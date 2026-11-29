@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-27",
+  "branches": [
+    {
+      "branch_head": "a255daf1fe882f99992a6629137b403996be546f",
+      "branch": "feature/acesso-e-historico",
+      "topic": "acesso",
+      "tested_commit": "4a12a1882e77d126a5d97d04f2420f26c62d5dca",
+      "checks": [
+        {
+          "exit_code": 0,
+          "result": "[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0",
+          "name": "h2"
+        },
+        {
+          "exit_code": 0,
+          "result": "Test Files  10 passed (10); Tests  33 passed (33)",
+          "name": "frontend"
+        },
+        {
+          "exit_code": 0,
+          "result": "Exit code 0",
+          "name": "format"
+        },
+        {
+          "exit_code": 0,
+          "result": "Exit code 0",
+          "name": "build"
+        },
+        {
+          "exit_code": 0,
+          "result": "Exit code 0",
+          "name": "compose-local"
+        },
+        {
+          "exit_code": 0,
+          "result": "Exit code 0",
+          "name": "compose-prod"
+        }
+      ]
+    },
+    {
+      "branch_head": "c2085fb1e270e68e5cafe5e349950a16bf3fe17d",
+      "branch": "fix/atribuicao-e-atualizacao",
+      "topic": "chamados",
+      "tested_commit": "e0978205bd0bce497c8100196356c7dc6db91066",
+      "checks": [
+        {
+          "result": "[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0",
+          "name": "h2",
+          "exit_code": 0
+        },
+        {
+          "result": "[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0",
+          "name": "mysql",
+          "exit_code": 0
+        },
+        {
+          "result": "Test Files  10 passed (10); Tests  34 passed (34)",
+          "name": "frontend",
+          "exit_code": 0
+        },
+        {
+          "result": "Exit code 0",
+          "name": "format",
+          "exit_code": 0
+        },
+        {
+          "result": "Exit code 0",
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "result": "Exit code 0",
+          "name": "compose-local",
+          "exit_code": 0
+        },
+        {
+          "result": "Exit code 0",
+          "name": "compose-prod",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "branch_head": "aa63531fb98443bf0af1d52e517c3cfec55acd2c",
+      "branch": "feature/confiabilidade-mtbf",
+      "topic": "mtbf",
+      "tested_commit": "502ac714e98206d477a3cc1ef80ae8ac8bdd9e67",
+      "checks": [
+        {
+          "result": "[INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "h2"
+        },
+        {
+          "result": "[INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "mysql"
+        },
+        {
+          "result": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "upgrade"
+        },
+        {
+          "result": "Test Files  11 passed (11); Tests  36 passed (36)",
+          "exit_code": 0,
+          "name": "frontend"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "format"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "build"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "compose-local"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "compose-prod"
+        }
+      ]
+    },
+    {
+      "branch_head": "6b2997d4b381105f92506419b9e088bd59fa9d3e",
+      "branch": "feature/planos-preventivos",
+      "topic": "preventivas",
+      "tested_commit": "4e6bd36ae4e0aaa452b19ef0d4d6956dc2fab668",
+      "checks": [
+        {
+          "result": "[INFO] Tests run: 99, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "h2"
+        },
+        {
+          "result": "[INFO] Tests run: 99, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "mysql"
+        },
+        {
+          "result": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "exit_code": 0,
+          "name": "upgrade"
+        },
+        {
+          "result": "Test Files  12 passed (12); Tests  38 passed (38)",
+          "exit_code": 0,
+          "name": "frontend"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "format"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "build"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "compose-local"
+        },
+        {
+          "result": "Exit code 0",
+          "exit_code": 0,
+          "name": "compose-prod"
+        }
+      ]
+    }
+  ],
+  "manual_acceptance": "pending",
+  "source_equivalence": "backend/frontend/migrations/Docker/Compose/scripts unchanged against bbbf9fd; existing CI workflow modified; .gitattributes added",
+  "publication": {
+    "ci": "See checks for each published PR; local test results above remain tied to tested commits.",
+    "date": "2026-11-27",
+    "merged": false,
+    "pull_requests": [
+      {
+        "number": 1,
+        "head": "feature/acesso-e-historico",
+        "state": "open",
+        "draft": false,
+        "title": "feat: incorporar controle de acesso e histórico",
+        "head_sha": "a255daf1fe882f99992a6629137b403996be546f",
+        "url": "https://github.com/CodePenguinsCorp/industria-plus/pull/1",
+        "base": "develop"
+      },
+      {
+        "number": 2,
+        "head": "fix/atribuicao-e-atualizacao",
+        "state": "open",
+        "draft": false,
+        "title": "fix: corrigir atribuição e atualização de chamados",
+        "head_sha": "c2085fb1e270e68e5cafe5e349950a16bf3fe17d",
+        "url": "https://github.com/CodePenguinsCorp/industria-plus/pull/2",
+        "base": "feature/acesso-e-historico"
+      },
+      {
+        "number": 3,
+        "head": "feature/confiabilidade-mtbf",
+        "state": "open",
+        "draft": false,
+        "title": "feat: calcular MTBF por equipamento",
+        "head_sha": "aa63531fb98443bf0af1d52e517c3cfec55acd2c",
+        "url": "https://github.com/CodePenguinsCorp/industria-plus/pull/3",
+        "base": "fix/atribuicao-e-atualizacao"
+      },
+      {
+        "number": 4,
+        "head": "feature/planos-preventivos",
+        "state": "open",
+        "draft": false,
+        "title": "feat: automatizar planos de manutenção preventiva",
+        "head_sha": "6b2997d4b381105f92506419b9e088bd59fa9d3e",
+        "url": "https://github.com/CodePenguinsCorp/industria-plus/pull/4",
+        "base": "feature/confiabilidade-mtbf"
+      },
+      {
+        "number": 5,
+        "head": "docs/revisao-e-entrega",
+        "state": "open",
+        "draft": false,
+        "title": "docs: consolidar planejamento e revisão de PO e QA",
+        "head_sha": "624ed7e4801d2f5faff1ab6f11e0782b6c88b1bb",
+        "url": "https://github.com/CodePenguinsCorp/industria-plus/pull/5",
+        "base": "feature/planos-preventivos"
+      }
+    ]
+  }
+}

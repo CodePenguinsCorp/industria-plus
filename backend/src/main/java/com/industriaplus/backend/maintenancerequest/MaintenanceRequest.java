@@ -2,7 +2,7 @@ package com.industriaplus.backend.maintenancerequest;
 
 import com.industriaplus.backend.equipment.Equipment;
 import com.industriaplus.backend.sector.Sector;
-import com.industriaplus.backend.technician.Technician;
+import com.industriaplus.backend.auth.AppUser;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -47,7 +47,7 @@ public class MaintenanceRequest {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "technician_id")
-    private Technician technician;
+    private AppUser technician;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "request_type", nullable = false, length = 20)
@@ -69,6 +69,17 @@ public class MaintenanceRequest {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    @Column(name = "preventive_plan_id")
+    private Long preventivePlanId;
+
+    @Column(name = "scheduled_for")
+    private java.time.LocalDate scheduledFor;
+
+    public void schedule(Long planId, java.time.LocalDate dueDate) {
+        preventivePlanId = planId;
+        scheduledFor = dueDate;
+    }
+
     public MaintenanceRequest(
         String title,
         String description,
@@ -86,7 +97,7 @@ public class MaintenanceRequest {
         this.status = MaintenanceRequestStatus.OPEN;
     }
 
-    public void assignTo(Technician technician) {
+    public void assignTo(AppUser technician) {
         this.technician = technician;
     }
 

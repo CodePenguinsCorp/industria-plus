@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-28",
+  "tested_code_commit": "797d20fd1505bd986b3fb53292f4cf528b8c6fc2",
+  "integrated_develop_base": "0e58207213685cdab6882aad3c096fac47728c67",
+  "documentation_source": "e8c2facb8e233ec6e2c8e10faf7e3ce2e6c897e1",
+  "backend": {
+    "failures": 0,
+    "h2": 105,
+    "skipped": 0,
+    "mysql": 105,
+    "errors": 0
+  },
+  "dedicated_migration": 1,
+  "frontend": {
+    "failures": 0,
+    "tests": 38,
+    "files": 12
+  },
+  "checks": [
+    {
+      "summary": "[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  56.054 s\n[INFO] Finished at: 2026-11-28T23:42:18-03:00\n[INFO] ------------------------------------------------------------------------",
+      "log": "entrega-final-28-h2.log",
+      "name": "h2",
+      "exit_code": 0
+    },
+    {
+      "summary": "[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  44.598 s\n[INFO] Finished at: 2026-11-28T23:43:06-03:00\n[INFO] ------------------------------------------------------------------------",
+      "log": "entrega-final-28-mysql.log",
+      "name": "mysql",
+      "exit_code": 0
+    },
+    {
+      "summary": "[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  8.360 s\n[INFO] Finished at: 2026-11-28T23:43:16-03:00\n[INFO] ------------------------------------------------------------------------",
+      "log": "entrega-final-28-upgrade.log",
+      "name": "upgrade",
+      "exit_code": 0
+    },
+    {
+      "summary": " Test Files  12 passed (12)\n      Tests  38 passed (38)\n   Start at  23:43:40\n   Duration  11.22s (transform 2.56s, setup 19.98s, import 6.55s, tests 3.79s, environment 85.94s)\n",
+      "log": "entrega-final-28-frontend.log",
+      "name": "frontend",
+      "exit_code": 0
+    },
+    {
+      "summary": "> industria-plus-frontend@0.0.0 format\n> prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!",
+      "log": "entrega-final-28-format.log",
+      "name": "format",
+      "exit_code": 0
+    },
+    {
+      "summary": "\nApplication bundle generation complete. [7.869 seconds] - 2026-11-29T02:44:07.058Z\n\nOutput location: C:\\Users\\andre\\Documents\\Codex\\2026-11-24\\qu\\work\\industria-plus\\frontend\\dist\\frontend\n",
+      "log": "entrega-final-28-build.log",
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "summary": "",
+      "log": "entrega-final-28-compose-local.log",
+      "name": "compose-local",
+      "exit_code": 0
+    },
+    {
+      "summary": "",
+      "log": "entrega-final-28-compose-prod.log",
+      "name": "compose-prod",
+      "exit_code": 0
+    }
+  ],
+  "clean_docker": {
+    "source_commit": "797d20fd1505bd986b3fb53292f4cf528b8c6fc2",
+    "v5_migration": true,
+    "sector_and_equipment_created": true,
+    "automatic_history": true,
+    "mtbf_hours": 50,
+    "corrective_requests": 2,
+    "preventive_generated": 1,
+    "fresh_database": true,
+    "date": "2026-11-28",
+    "frontend_http": 200,
+    "private_fixture_only": true,
+    "initial_admin": true
+  },
+  "manual_po_qa_acceptance": "not inferred",
+  "main_ci": "See GitHub Actions for the published main revision; local evidence is tied to tested_code_commit."
+}

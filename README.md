@@ -4,6 +4,27 @@ Helpdesk para organizar a manutenção preventiva e corretiva de equipamentos in
 usa Angular no frontend, Spring Boot no backend e MySQL, com execução local e implantação
 conteinerizadas por Docker Compose.
 
+## Versão final e instalação
+
+A branch `main` é a referência da entrega final. Ela reúne login e permissões, histórico de
+serviços e peças, MTBF com horas reais, preventivas automáticas e correções de concorrência e
+revogação de sessões. A validação da entrega está registrada em
+[validação final](docs/qualidade/validacao-entrega-final.md).
+
+Para obter a versão publicada:
+
+```shell
+git clone --branch main https://github.com/CodePenguinsCorp/industria-plus.git
+cd industria-plus
+```
+
+Em uma cópia existente, selecione `main` e execute `git pull --ff-only` antes de reconstruir as
+imagens. Trocar a branch sozinha não atualiza containers que já estão rodando.
+
+## Login, perfis e histórico
+
+Esta versão adiciona autenticação por sessão, perfis Administrador/Gestor/Técnico, detalhes do equipamento e registro de serviços/peças. Técnicos são usuários com o perfil Técnico, vinculados a um gestor, e todo acesso cadastrado pelo administrador recebe uma senha provisória que deve ser trocada no primeiro login. Consulte [ATUALIZACAO.md](ATUALIZACAO.md) antes de atualizar uma instalação existente e para configurar o primeiro administrador.
+
 ## Equipe
 
 Grupo: `Code Penguins`
@@ -15,14 +36,14 @@ Grupo: `Code Penguins`
 
 ## Escopo do produto
 
-O N1 entrega o cadastro e a consulta de setores, equipamentos e técnicos, a abertura de chamados
+A aplicação oferece cadastro e consulta de setores, equipamentos e técnicos, abertura de chamados
 preventivos ou corretivos, filtros por status e urgência, atribuição e reatribuição de técnicos e o
 acompanhamento do chamado até o encerramento.
 
 Regra de negócio crítica: um técnico não pode ter mais de dois chamados com urgência `Alta`
 abertos ao mesmo tempo. A validação é transacional no backend e protege atribuições concorrentes.
 
-As evoluções N2/N3 incluem histórico de troca de peças por máquina, cálculo de MTBF e
+As funcionalidades incluem histórico de troca de peças por máquina, cálculo de MTBF e
 agendamento automático de manutenções preventivas.
 
 ## Stack
@@ -53,18 +74,53 @@ Maven 3.9+, Node.js 22 e npm 10.
 
 ## Execução local com Docker
 
-Na raiz do repositório, crie o arquivo de configuração local e suba a stack:
+Com Docker Desktop aberto, crie o arquivo de configuração na raiz do repositório.
+
+Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
-.\run-local.ps1 -Build
 ```
 
-O primeiro build pode demorar enquanto Maven, npm e Docker baixam as dependências. Nos próximos
-boots, quando não houver alteração de código ou dependências, basta executar:
+Linux/macOS:
 
-```powershell
-.\run-local.ps1
+```shell
+cp .env.example .env
+```
+
+Edite `.env` antes de iniciar e configure:
+
+- `INITIAL_ADMIN_EMAIL`: e-mail do primeiro administrador; o modelo usa `admin@industria.local`.
+- `INITIAL_ADMIN_PASSWORD`: senha exclusiva de pelo menos 12 caracteres e no máximo 72 bytes.
+- `MYSQL_PASSWORD` e `MYSQL_ROOT_PASSWORD`: senhas do banco local.
+
+Não existe senha administrativa padrão no repositório. As credenciais e os dados de outra
+instalação não acompanham o clone. O primeiro administrador é criado quando ainda não existe
+perfil Administrador, inclusive em uma base com técnicos migrados. Depois disso, modificar as
+variáveis iniciais não redefine a conta existente.
+
+Construa as imagens e inicie os serviços; este comando funciona nos três sistemas:
+
+```shell
+docker compose up --build -d
+docker compose ps
+```
+
+Abra `http://localhost:4202` e entre com o e-mail e a senha definidos em `.env`. O build pode demorar
+enquanto Maven, npm e Docker baixam dependências. Para acompanhar a inicialização e diagnosticar
+falhas:
+
+```shell
+docker compose logs --tail=100 backend mysql
+```
+
+No Windows, `./run-local.ps1 -Build` executa a mesma rotina com os atalhos descritos abaixo.
+Em uma atualização do código, reconstrua as imagens:
+
+```shell
+git switch main
+git pull --ff-only
+docker compose up --build -d
 ```
 
 Endereços padrão:
@@ -76,6 +132,9 @@ Endereços padrão:
 - MySQL: `127.0.0.1:3308`
 
 Os valores podem ser alterados no `.env`. Esse arquivo é local e não deve ser commitado.
+Se uma porta estiver ocupada, ajuste `FRONTEND_PORT`, `BACKEND_PORT` ou `MYSQL_PORT`. Os dados
+persistem no volume MySQL; atualizar o código não exige apagá-lo. Instalações existentes devem
+seguir também [ATUALIZACAO.md](ATUALIZACAO.md).
 
 ### Controle dos serviços
 
@@ -130,6 +189,11 @@ docker compose exec mysql mysqladmin ping -h 127.0.0.1 -uroot -p
 ```
 
 ## Implantação em produção
+
+O acesso público deve usar HTTPS, com terminação TLS no proxy reverso ou balanceador à frente
+do Nginx. A porta 80 abaixo representa o tráfego interno após essa terminação. O cookie de sessão
+de produção usa `SESSION_COOKIE_SECURE=true`; o login pelo endereço HTTP direto não mantém a
+sessão. Para desenvolvimento por HTTP, use o ambiente local descrito acima.
 
 A topologia de produção expõe apenas o Nginx do frontend. Requisições para `/api` são encaminhadas
 internamente ao backend, e o backend acessa o MySQL pela rede privada do Compose:
@@ -202,10 +266,14 @@ Não use `down -v` em produção, pois esse parâmetro remove o volume persisten
 
 ## Execução manual para desenvolvimento
 
-Suba somente o banco:
+As datas do domínio usam `America/Sao_Paulo`. Fora dos containers, inicie a JVM com
+`JAVA_TOOL_OPTIONS=-Duser.timezone=America/Sao_Paulo` para manter chamados, períodos do MTBF e
+agendamentos no mesmo calendário local. Os containers já recebem esse fuso. Registros anteriores
+não são reescritos automaticamente; confirme o fuso da instalação de origem ao importar históricos.
+
+Use o `.env` já configurado na instalação e suba somente o banco:
 
 ```powershell
-Copy-Item .env.example .env
 .\run-local.ps1 -DatabaseOnly
 ```
 
@@ -218,6 +286,15 @@ Get-Content .\.env | ForEach-Object {
     Set-Item -Path "Env:$name" -Value $value
   }
 }
+
+# O proxy do frontend aponta para a porta 8082 na execução manual.
+$env:APP_PORT = '8082'
+$env:DB_HOST = '127.0.0.1'
+$env:DB_PORT = $env:MYSQL_PORT
+$env:DB_NAME = $env:MYSQL_DATABASE
+$env:DB_USER = $env:MYSQL_USER
+$env:DB_PASSWORD = $env:MYSQL_PASSWORD
+$env:JAVA_TOOL_OPTIONS = '-Duser.timezone=America/Sao_Paulo'
 
 Set-Location backend
 mvn spring-boot:run
@@ -313,20 +390,42 @@ execute `docker login ghcr.io` no servidor usando um token com permissão `read:
 É recomendável configurar o environment `production` para exigir aprovação manual antes de cada
 deploy.
 
-## Fluxo principal do N1
+## Fluxo principal
 
 1. Cadastre um setor em `/setores`.
 2. Cadastre um equipamento vinculado ao setor em `/equipamentos`.
-3. Cadastre os técnicos em `/tecnicos`.
+3. Como administrador, cadastre um gestor e os técnicos em `/usuarios` (perfil Técnico e gestor
+   vinculado). A equipe fica visível em `/tecnicos` para administradores e gestores.
 4. Abra, priorize e atribua chamados em `/chamados`.
 5. Inicie ou encerre o atendimento pela fila de chamados.
+6. Registre serviços e peças antes de encerrar o chamado; consulte o histórico por equipamento.
+7. Nos detalhes de equipamento, informe período e horas reais de operação para calcular MTBF.
+8. Configure o plano preventivo, periodicidade em dias, próxima data e estado ativo/pausado.
 
-A API usa o contexto `/api` e expõe `/sectors`, `/equipments`, `/technicians` e
-`/maintenance-requests`. O contrato completo está no
-[premissa inicial e critérios de aceite da N1](docs/produto/premissa-inicial%20N1.md).
+MTBF usa `horas reais / chamados corretivos abertos no período`; preventivas não entram na conta.
+Sem medição ou sem falhas, a interface mostra estados próprios. Há uma medição atual e um plano
+por equipamento. O agendador verifica a cada minuto enquanto o backend está ligado e também ao
+salvar plano vencido; uma ocorrência não é duplicada. Atrasos de vários períodos geram uma
+ocorrência pendente e avançam a cadência até uma data futura.
+
+Técnicos atendem chamados atribuídos; gestor/administrador configura medições e planos.
+Exclusão de usuário e redefinição da senha invalidam sessões antigas. Ao alterar a própria senha,
+a sessão atual é renovada e as demais deixam de ser aceitas.
+
+A API usa o contexto `/api` e expõe `/sectors`, `/equipments`, `/technicians` (consulta, gestor
+vinculado e exclusão), `/users` e `/maintenance-requests`. Os endpoints atuais estão em
+[ATUALIZACAO.md](ATUALIZACAO.md) e nos [contratos de confiabilidade e preventivas](docs/produto/evolucao-n3.md).
+A [premissa inicial](docs/produto/premissa-inicial%20N1.md) preserva os requisitos da primeira entrega.
 
 ## Documentação
 
+- [Validação da entrega final e limitações](docs/qualidade/validacao-entrega-final.md)
+- [Guia de revisão e testes de PO/QA](docs/qualidade/revisao-po-qa.md)
+- [Como atualizar uma instalação e configurar o primeiro acesso](ATUALIZACAO.md)
+- [Confiabilidade e preventivas automáticas](docs/produto/evolucao-n3.md)
+- [Parecer do projeto e comparativo com o pacote recebido](docs/qualidade/parecer-do-projeto.md)
+- [Relatório da Etapa 3 e pendências de homologação](docs/qualidade/relatorio-etapa-3.md)
+- [Roteiro do pitch final](docs/apresentacao/roteiro-pitch-final.md)
 - [Escopo funcional](docs/produto/escopo.md)
 - [Premissa inicial e critérios de aceite da N1](docs/produto/premissa-inicial%20N1.md)
 - [Matriz RACI](docs/governanca/raci.md)
